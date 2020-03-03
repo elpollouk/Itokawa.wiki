@@ -30,6 +30,7 @@ You can update to the latest code at any time by running `npm run prod-update` a
 * [New Microsoft Edge](https://www.microsoft.com/en-us/edge)
 * [Google Chrome](https://www.google.co.uk/chrome/index.html)
 * Google Chrome for Android
+* [Microsoft Edge for Android](https://play.google.com/store/apps/details?id=com.microsoft.emmx)
 
 ## Dedicated Setup Guides
 * [Raspberry Pi](https://github.com/elpollouk/Itokawa/blob/master/docs/guides/raspberrypi.md)
