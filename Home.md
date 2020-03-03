@@ -33,4 +33,4 @@ You can update to the latest code at any time by running `npm run prod-update` a
 * [Microsoft Edge for Android](https://play.google.com/store/apps/details?id=com.microsoft.emmx)
 
 ## Dedicated Setup Guides
-* [Raspberry Pi](Raspberry Pi Setup Guide)
+* [Raspberry Pi](Raspberry-Pi-Setup-Guide)
