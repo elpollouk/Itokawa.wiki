@@ -87,7 +87,7 @@ echo Starting Itokawa...
 
 Press `Ctrl+X` to exit and select yes to saving the file.
 
-You can now test you changes by rebooting the Raspberry Pi:
+You can now test your changes by rebooting the Raspberry Pi:
 
 ```
 sudo reboot now
