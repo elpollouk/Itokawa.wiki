@@ -16,6 +16,7 @@ By default, config.xml can be found in `~/.itokawa/config.xml`. If the file does
         </log>
     </application>
     <server>
+        <port>80</port>
         <publish>
             <ngrok>
                 <region>eu</region>
