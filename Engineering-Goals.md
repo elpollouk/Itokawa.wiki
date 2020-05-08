@@ -14,4 +14,4 @@ Entering a page that requires knowledge of a loco's current state incurs the cos
 
 Parameter validation mostly happens at the point a command is about to by physically sent to the track or the database. It would be better to validate parameters at the point we receive requests to catch issues early and reduce the work done before a request is rejected.
 
-This is also help preventing a single point of failure if a low-level system incorrectly validates paramters in the future.
+This is also help preventing a single point of failure if a low-level system incorrectly validates parameters in the future.
