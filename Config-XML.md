@@ -4,7 +4,7 @@ Config.xml can be used to configure Itokawa's settings such as listening port. T
 
 ## Location
 
-By default, config.xml can be found in `~/.itokawa/config.xml`. If the file doesn't exist, default settings will be used.
+By default, config.xml can be found in `~/.itokawa/config.xml`. If the file doesn't exist, default settings will be used. By using the `--datadir PATH` command line argument, an alternative directory can be used for loading the config and data.
 
 ## Example File
 
@@ -28,6 +28,16 @@ By default, config.xml can be found in `~/.itokawa/config.xml`. If the file does
 
 ## Sections
 
+### `<config><application><commandStation>`
+
+Command station configuration. If no explicit configuration is provided, Itokawa will attempt to auto-detect supported command stations and pick the first one found.
+
+| Key | Values | Default | Description |
+|-|-|-|-|
+| retryTime | Time in milliseconds | 5000 | Command station initialisation retry delay if there is an error or no command station found |
+| device | Device name | undefined | Name of command station to use, e.g. `WebSocketCommandStation` |
+| connectionString | String | undefined | Connection string to pass to command station, e.g. `url=ws://itokawa:8080/control/v1` |
+
 ### `<config><application><log>`
 
 Application log configuration.
@@ -38,7 +48,7 @@ Application log configuration.
 
 ### `<config><debug><serialport>`
 
-Enabled serial port debug logs if this section is defined. Debug snap shots are saved to `~/.itokawa/serialport.snapshot.txt`.
+Enables serial port debug logs if this section is present. Debug snap shots are saved to `~/.itokawa/serialport.snapshot.txt`.
 
 | Key | Values | Default | Description |
 |-|-|-|-|
@@ -52,14 +62,23 @@ Settings for the server application.
 |-|-|-|-|
 | port | 1-65534 | 8080 | TCP port to listen on |
 
+### `<config><client>`
+
+Config sections for web UI clients. The settings from this section are made available via the `/config` route on the server.
+
+### `<config><featureFlags>`
+
+Section for enabling in development and preview features.
+
 ### `<config><server><commands>`
 
 Shell commands for server operations.
 
 | Key | Values | Default | Description |
 |-|-|-|-|
-| restart | shell command | sudo shutdown -r now | Command to restart server |
-| shutdown | shell command | sudo shutdown -h now | Command to shut down server |
+| restart | Shell command | sudo shutdown -r now | Command to restart server |
+| shutdown | Shell command | sudo shutdown -h now | Command to shut down server |
+| update| Shell command | npm run prod-update | Command to update Itokawa to the latest version |
 
 ### `<config><server><publish><ngrok>`
 
