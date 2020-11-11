@@ -36,13 +36,30 @@ Application log configuration.
 |-|-|-|-|
 | level | DEBUG, INFO, DISPLAY, WARN, ERROR | DISPLAY | Log output level |
 
+### `<config><debug><serialport>`
+
+Enabled serial port debug logs if this section is defined. Debug snap shots are saved to `~/.itokawa/serialport.snapshot.txt`.
+
+| Key | Values | Default | Description |
+|-|-|-|-|
+| snapshotsize | 1+ | 10 | Number of serial port messages to log in the event of an error |
+
 ### `<config><server>`
 
 Settings for the server application.
 
 | Key | Values | Default | Description |
 |-|-|-|-|
-| port | 1-65534 | 8080| TCP port to listen on |
+| port | 1-65534 | 8080 | TCP port to listen on |
+
+### `<config><server><commands>`
+
+Shell commands for server operations.
+
+| Key | Values | Default | Description |
+|-|-|-|-|
+| restart | shell command | sudo shutdown -r now | Command to restart server |
+| shutdown | shell command | sudo shutdown -h now | Command to shut down server |
 
 ### `<config><server><publish><ngrok>`
 
