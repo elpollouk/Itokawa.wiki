@@ -1,6 +1,6 @@
 ## About
 
-Config.xml can be used to configure Itokawa's settings such as listening port.
+Config.xml can be used to configure Itokawa's settings such as listening port. The config will be used by both the main server application and the cli application.
 
 ## Location
 
@@ -25,3 +25,44 @@ By default, config.xml can be found in `~/.itokawa/config.xml`. If the file does
     </server>
 </config>
 ```
+
+## Sections
+
+### `<config><application><log>`
+
+Application log configuration.
+
+| Key | Values | Default | Description |
+|-|-|-|-|
+| level | DEBUG, INFO, DISPLAY, WARN, ERROR | DISPLAY | Log output level |
+
+### `<config><server>`
+
+Settings for the server application.
+
+| Key | Values | Default | Description |
+|-|-|-|-|
+| port | 1-65534 | 8080| TCP port to listen on |
+
+### `<config><server><publish><ngrok>`
+
+If the ngrok publishing section is present, the server will be publicly accessible using [ngrok](https://ngrok.com/). Keys are mapped to options as defined on the [ngrok npm package docs](https://www.npmjs.com/package/ngrok#options). The example config would be defined as:
+```
+<config>
+    <server>
+        <publish>
+            <ngrok>
+                <proto>http</proto>
+                <!-- addr>The port is automatically set by Itokawa</addr -->
+                <auth>user:pwd</auth>
+                <subdomain>alex</subdomain>
+                <authtoken>12345</authtoken>
+                <region>us</region>
+                <configPath>~/git/project/ngrok.yml</configPath>
+            </ngrok>
+        </publish>
+    </server>
+</config>
+```
+
+
