@@ -46,6 +46,10 @@ Application log configuration.
 |-|-|-|-|
 | level | DEBUG, INFO, DISPLAY, WARN, ERROR | DISPLAY | Log output level |
 
+### `<config><client>`
+
+Config sections for web UI clients. The settings from this section are made available via the `/config` route on the server.
+
 ### `<config><debug><serialport>`
 
 Enables serial port debug logs if this section is present. Debug snap shots are saved to `~/.itokawa/serialport.snapshot.txt`.
@@ -54,6 +58,20 @@ Enables serial port debug logs if this section is present. Debug snap shots are 
 |-|-|-|-|
 | snapshotsize | 1+ | 10 | Number of serial port messages to log in the event of an error |
 
+### `<config><featureFlags>`
+
+Section for enabling in development and preview features.
+
+Example usage (not real features):
+```
+<config>
+    <featureFlags>
+        <FEATURE_A/>
+        <FEATURE_B/>
+   </featureFlags>
+</config>
+```
+
 ### `<config><server>`
 
 Settings for the server application.
@@ -61,14 +79,6 @@ Settings for the server application.
 | Key | Values | Default | Description |
 |-|-|-|-|
 | port | 1-65534 | 8080 | TCP port to listen on |
-
-### `<config><client>`
-
-Config sections for web UI clients. The settings from this section are made available via the `/config` route on the server.
-
-### `<config><featureFlags>`
-
-Section for enabling in development and preview features.
 
 ### `<config><server><commands>`
 
