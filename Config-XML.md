@@ -80,6 +80,17 @@ Settings for the server application.
 |-|-|-|-|
 | port | 1-65534 | 8080 | TCP port to listen on |
 
+### `<config><server><admin><password>`
+
+Password to enable admin features in the client GUI. If the password hash isn't set, then admin features are available to everyone all the time.
+
+The hash is encoded in the format `$scrypt512$cost$salt+hash`. Rather than attempting to set this manually, it is recommended that you use the password tool to set it by running `npm run password`. It will prompt you for a new admin password and set it correctly in the config file.
+
+Example:
+```
+
+```
+
 ### `<config><server><commands>`
 
 Shell commands for server operations.
