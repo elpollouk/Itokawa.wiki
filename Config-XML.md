@@ -88,7 +88,13 @@ The hash is encoded in the format `$scrypt512$cost$salt+hash`. Rather than attem
 
 Example:
 ```
-
+<config>
+    <server>
+        <admin>
+<password>$scrypt512$16384$4Xw0SPOXWyRhoWphmqXHFVX+RXkOQFR4SG4pCY1BqjcK00ilgbb6RQK7CXciVPGzcFCdiiqW449z7zwLB75hQEgUFYrLgkDnEjGuk6iTjaKhTA</password>
+        </admin>
+    </server>
+</config>
 ```
 
 ### `<config><server><commands>`
