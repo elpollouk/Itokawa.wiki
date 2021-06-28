@@ -42,12 +42,13 @@ sudo apt dist-upgrade -y
 
 Install the software require to run Itokawa:
 ```
-sudo apt install -y git nodejs npm
-sudo npm install npm@latest -g
+curl -fsSL https://deb.nodesource.com/setup_16.x | sudo -E bash -
+sudo apt install -y git nodejs
+sudo npm install -g npm@latest
 sudo reboot now
 ```
 
-Once the Raspberry Pi has restarted, log in again with the user name and password you configured earlier.
+Once the Raspberry Pi has restarted, log in again with the user name and password you configured earlier. We install the [NodeSource](https://github.com/nodesource/distributions/blob/master/README.md) package repository as the default version of Node.js available for Raspberry Pi OS is quite old and some dependencies are no longer compatible with it.
 
 ### Clone and Build Itokawa
 
